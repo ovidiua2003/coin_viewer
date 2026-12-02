@@ -1,0 +1,7 @@
+# Admin: your photos, settings and keys stay on this PC
+admin/data/
+admin/config.toml
+admin/*.json
+admin/.venv/
+__pycache__/
+*.pyc

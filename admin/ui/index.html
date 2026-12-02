@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoinViewer Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ui/admin.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">CoinViewer <span>Admin</span></div>
+  <div class="pills" id="pills"></div>
+  <div class="actions">
+    <button class="btn" data-add="coin">+ Add coin</button>
+    <button class="btn" data-add="note">+ Add banknote</button>
+    <a class="btn ghost" href="/viewer/?data=/api/preview-collection" target="_blank" rel="noopener">Preview site</a>
+    <button class="btn main" id="publishBtn">Publish changes</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="list">
+    <input type="search" id="filter" placeholder="Search items" aria-label="Search items">
+    <div id="items"></div>
+  </aside>
+
+  <main id="editor">
+    <div class="welcome" id="welcome">
+      <h1>Add your first piece</h1>
+      <p>Photograph both sides on a plain background that contrasts with the item, then use <b>Add coin</b> or <b>Add banknote</b>. One photo with both sides in it works too.</p>
+    </div>
+
+    <div id="work" hidden>
+      <div class="cols">
+        <div class="left">
+          <section class="panel">
+            <div class="ph"><h2>Photos and cropping</h2><button class="btn small ghost" id="swap">Swap front and back</button></div>
+            <p class="help">Drag the outline to fit the piece exactly, then <b>Apply</b>. For coins, turn the angle until the little marker points to the top of the design.</p>
+            <div class="sides" id="sides"></div>
+          </section>
+
+          <section class="panel">
+            <div class="ph"><h2>Identify</h2><button class="btn main" id="identify">Identify with AI</button></div>
+            <p class="help" id="idStatus">The local AI reads the legends, then Numista is searched for matches. If none fits, search Numista yourself or just fill in the details.</p>
+            <div id="clues"></div>
+            <form class="nsearch" id="nsearch"><input type="search" id="nq" placeholder="Search Numista, e.g. Romania 10 lei 1930" aria-label="Search Numista"><button class="btn">Search</button></form>
+            <div class="cands" id="cands"></div>
+          </section>
+
+          <section class="panel">
+            <div class="ph"><h2>Details</h2><span class="saved" id="savedF"></span></div>
+            <div class="form" id="fields"></div>
+          </section>
+
+          <section class="panel">
+            <div class="ph"><h2>History text</h2><button class="btn main" id="draftHist">Draft with AI</button></div>
+            <p class="help" id="histStatus">Uses the Numista entry and Wikipedia as sources. Always read and correct the draft: it is shown to visitors.</p>
+            <label for="hist">Text (blank line between paragraphs)</label>
+            <textarea id="hist" rows="9"></textarea>
+            <label for="srcs">Sources (one per line: title | link)</label>
+            <textarea id="srcs" rows="3"></textarea>
+          </section>
+        </div>
+
+        <div class="right">
+          <section class="panel sticky">
+            <div class="ph"><h2>3D preview</h2><span class="state" id="state"></span></div>
+            <div class="stage" id="stage" tabindex="0" aria-label="3D preview">
+              <canvas id="dc"></canvas><div class="side" id="sideLbl"></div>
+            </div>
+            <div class="row2"><button class="btn" id="flip">Flip over</button><button class="btn ghost" id="reset">Reset view</button></div>
+            <div id="look"></div>
+            <label class="chk"><input type="checkbox" id="public"> Show on the public site</label>
+            <p class="help">Changes reach the site when you press <b>Publish changes</b>.</p>
+            <button class="btn danger small" id="del">Delete item</button>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog id="addDlg">
+  <form id="addForm" method="dialog">
+    <h2 id="addTitle">Add a coin</h2>
+    <input type="hidden" name="kind" id="addKind">
+    <label class="drop" id="dropF"><span><b>Front</b> (obverse), or one photo showing both sides</span><input type="file" name="front" accept="image/*" required></label>
+    <label class="drop" id="dropB"><span><b>Back</b> (reverse), optional</span><input type="file" name="back" accept="image/*"></label>
+    <p class="help" id="addMsg"></p>
+    <div class="row2"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn main" id="addGo" value="ok">Upload and crop</button></div>
+  </form>
+</dialog>
+
+<dialog id="pubDlg">
+  <h2>Publishing</h2>
+  <pre id="pubLog">Working…</pre>
+  <form method="dialog"><button class="btn main">Close</button></form>
+</dialog>
+
+<script type="module" src="/ui/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+"""Turn cropped photos into web-ready textures for the 3D viewer.
+
+Per side we write:
+  full-<hash>.webp    2048 px colour texture (detail view)
+  small-<hash>.webp   512 px colour texture (gallery cards)
+  normal-<hash>.webp  1024 px relief (normal) map, coins only
+
+File names carry a content hash, so browsers can cache them forever and an
+edited photo automatically gets a new name.
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+
+import cv2
+import numpy as np
+
+
+def _save_webp(path_dir: str, stem: str, bgr: np.ndarray, quality: int = 88) -> str:
+    ok, buf = cv2.imencode(".webp", bgr, [cv2.IMWRITE_WEBP_QUALITY, quality])
+    if not ok:
+        raise RuntimeError("WebP encoding failed")
+    data = buf.tobytes()
+    name = f"{stem}-{hashlib.sha1(data).hexdigest()[:10]}.webp"
+    with open(os.path.join(path_dir, name), "wb") as f:
+        f.write(data)
+    return name
+
+
+def _ring_color(bgr, alpha):
+    h, w = alpha.shape
+    yy, xx = np.mgrid[:h, :w]
+    d = np.hypot(xx - w / 2, yy - h / 2) / (w / 2)
+    ring = (d > 0.86) & (d < 0.97) & (alpha > 200)
+    col = bgr[ring].mean(axis=0) if ring.any() else bgr.reshape(-1, 3).mean(axis=0)
+    return col, d
+
+
+def normal_map(bgr: np.ndarray, size: int = 1024, circle: bool = True) -> np.ndarray:
+    """Approximate relief from the photo: fine light/dark detail -> height -> normals.
+
+    Not a true depth scan; raised design is usually brighter than the field, which this
+    assumes. The admin 'relief' slider scales it, and a negative value inverts it.
+    """
+    img = cv2.resize(bgr, (size, size), interpolation=cv2.INTER_AREA)
+    L = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)[:, :, 0].astype(np.float32) / 255.0
+    # remove broad lighting gradients, keep the design
+    hp = L - cv2.GaussianBlur(L, (0, 0), size / 40)
+    hp /= (hp.std() + 1e-6)
+    height = np.clip(hp, -2.5, 2.5) / 5 + 0.5
+    height = cv2.GaussianBlur(height, (0, 0), 1.2)
+    if circle:
+        yy, xx = np.mgrid[:size, :size]
+        d = np.hypot(xx - size / 2, yy - size / 2) / (size / 2)
+        bevel = np.clip((1.0 - d) / 0.03, 0, 1)  # rounded rim at the very edge
+        height = height * bevel + (1 - bevel) * 0.2
+    height = height.astype(np.float32)
+    k = 6.0
+    gx = cv2.Sobel(height, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(height, cv2.CV_32F, 0, 1, ksize=3)
+    nx, ny, nz = -gx * k, gy * k, np.ones_like(height)  # OpenGL convention (green = up)
+    n = np.sqrt(nx * nx + ny * ny + nz * nz)
+    rgb = np.dstack([nx / n, ny / n, nz / n]) * 0.5 + 0.5
+    return (rgb[:, :, ::-1] * 255).astype(np.uint8)  # to BGR for OpenCV
+
+
+def coin_textures(bgra: np.ndarray, out_dir: str, prefix: str) -> dict:
+    os.makedirs(out_dir, exist_ok=True)
+    bgr, alpha = bgra[:, :, :3].copy(), bgra[:, :, 3]
+    col, d = _ring_color(bgr, alpha)
+    bgr[alpha < 128] = col  # no dark halo when the texture is mipmapped
+    full = _save_webp(out_dir, f"{prefix}-full", bgr, 90)
+    small = _save_webp(out_dir, f"{prefix}-small", cv2.resize(bgr, (512, 512), interpolation=cv2.INTER_AREA), 85)
+    normal = _save_webp(out_dir, f"{prefix}-normal", normal_map(bgr), 92)
+    hex_col = "#%02x%02x%02x" % tuple(int(c) for c in col[::-1])
+    return {"full": full, "small": small, "normal": normal, "edgeColor": hex_col}
+
+
+def note_textures(bgr: np.ndarray, out_dir: str, prefix: str) -> dict:
+    os.makedirs(out_dir, exist_ok=True)
+    h, w = bgr.shape[:2]
+    full = _save_webp(out_dir, f"{prefix}-full", bgr, 90)
+    s = 768 / max(h, w)
+    small = _save_webp(out_dir, f"{prefix}-small", cv2.resize(bgr, (int(w * s), int(h * s)), interpolation=cv2.INTER_AREA), 85)
+    return {"full": full, "small": small, "aspect": round(h / w, 4)}
+
+
+def preview_jpeg(bgr_or_bgra: np.ndarray, path: str, size: int = 400) -> None:
+    img = bgr_or_bgra
+    if img.shape[2] == 4:
+        a = img[:, :, 3:4].astype(np.float32) / 255
+        img = (img[:, :, :3] * a + 40 * (1 - a)).astype(np.uint8)
+    h, w = img.shape[:2]
+    s = size / max(h, w)
+    cv2.imencode(".jpg", cv2.resize(img, (int(w * s), int(h * s)), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 85])[1].tofile(path)

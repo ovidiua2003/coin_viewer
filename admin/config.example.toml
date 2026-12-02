@@ -1,0 +1,29 @@
+# CoinViewer admin settings.
+# start.bat copies this file to config.toml on first run; edit config.toml (it is never committed to git).
+
+[site]
+title = "Coin Collection"
+subtitle = "Coins and banknotes in 3D"
+language = "en"          # language for history texts and Wikipedia: en, ro, fr, de, es, it
+
+[ollama]
+url = "http://localhost:11434"
+# One vision model does both jobs. Download it once with:  ollama pull qwen2.5vl:7b
+# Weaker PC: "qwen2.5vl:3b" or "gemma3:4b".  Stronger: "qwen2.5vl:32b" or a qwen3-vl model.
+vision_model = "qwen2.5vl:7b"
+text_model = "qwen2.5vl:7b"
+timeout = 600            # seconds; the first call loads the model and can be slow
+
+[numista]
+api_key = ""             # free key from https://en.numista.com/api/
+lang = "en"
+
+[gcs]
+bucket = ""              # your bucket name, e.g. "my-coin-images"
+credentials_file = "gcs-key.json"   # service-account key file, placed in this admin folder
+prefix = "coins/"        # folder inside the bucket
+public_base_url = ""     # leave empty for https://storage.googleapis.com/<bucket>
+
+[publish]
+git_push = true          # commit and push viewer/data/collection.json after uploading
+branch = "main"
