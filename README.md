@@ -45,7 +45,7 @@ Request a free API key at https://en.numista.com/api/ and paste it into `admin/c
    (Only web-ready images are ever uploaded to it.)
 2. **Allow the website to use the images in 3D (CORS)**. Create `cors.json`:
    ```json
-   [{"origin": ["https://YOUR-GITHUB-NAME.github.io", "http://localhost:8765", "http://127.0.0.1:8765"],
+   [{"origin": ["https://ovidiua2003.github.io/coin_viewer/", "http://localhost:8765", "http://127.0.0.1:8765"],
      "method": ["GET"], "responseHeader": ["Content-Type"], "maxAgeSeconds": 3600}]
    ```
    then run `gcloud storage buckets update gs://YOUR-BUCKET --cors-file=cors.json`.
