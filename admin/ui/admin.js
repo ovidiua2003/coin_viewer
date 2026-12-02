@@ -267,7 +267,13 @@ $('#draftHist').addEventListener('click', async e => {
   await flush();
   busy(e.target, true, 'Writing');
   $('#histStatus').className = 'help'; $('#histStatus').textContent = 'Collecting sources and writing a draft with the local AI…';
-  try { setCur(await api(`/api/items/${cur.id}/history`, { method: 'POST' })); $('#histStatus').textContent = 'Draft ready. Please read it through and correct anything wrong.'; }
+  try {
+    const res = await api(`/api/items/${cur.id}/history`, { method: 'POST' });
+    setCur(res);
+    const chk = res.history.check || [];
+    $('#histStatus').className = chk.length ? 'help err' : 'help';
+    $('#histStatus').textContent = chk.length ? 'Draft ready. Please check: ' + chk.join(' ') : 'Draft ready and fact-checked against its sources. Still read it through before publishing.';
+  }
   catch (err) { $('#histStatus').className = 'help err'; $('#histStatus').textContent = err.message; }
   busy(e.target, false);
 });

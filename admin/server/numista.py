@@ -142,9 +142,14 @@ def render_hints(t: dict) -> dict:
 
 def source_text(t: dict) -> str:
     parts = [f"Numista catalogue entry: {t.get('title', '')}"]
+    if t.get("min_year"):
+        parts.append(f"Years this type was made: {t['min_year']}" + (f"-{t['max_year']}" if t.get("max_year") else ""))
+    if t.get("composition"):
+        parts.append(f"Composition: {_text(t['composition'])}")
     for label, key in [("Obverse", "obverse"), ("Reverse", "reverse"), ("Edge", "edge")]:
         side = t.get(key) or {}
-        bits = [_text(side.get("description")), _text(side.get("lettering"))]
+        lettering = re.sub(r"\b(1[0-9]{3}|20[0-9]{2})\b", "[year]", _text(side.get("lettering")))  # example year, not this coin's
+        bits = [_text(side.get("description")), lettering and f"inscription: {lettering}"]
         bits = [b for b in bits if b]
         if bits:
             parts.append(f"{label}: " + " / ".join(bits))

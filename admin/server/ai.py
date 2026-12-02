@@ -90,20 +90,71 @@ def identify(cfg: dict, kind: str, image_paths: list[str]) -> dict:
     return out
 
 
-HISTORY_PROMPT = """Write a short museum label (2 or 3 paragraphs, 120 to 220 words in total) about this {kind}:
+LANGS = {"en": "English", "ro": "Romanian", "fr": "French", "de": "German", "es": "Spanish", "it": "Italian"}
+
+HISTORY_PROMPT = """You write the label for ONE {kind} in a museum display. Write in {language}.
+
+THE OBJECT (these facts are certain and override anything in the sources):
 {facts}
 
-Use ONLY the source material below. If the sources do not say something, leave it out; never invent dates,
-people, mintages or events. Plain, engaging language for museum visitors. Write in {language}.
+SOURCES, in order of trust:
+{sources}
+
+Rules:
+- Write about THIS object only. Some sources also describe other coins or notes with the same name
+  from other periods (for example older silver issues, or later versions). Leave those out entirely,
+  unless one sentence of comparison genuinely helps, and then say clearly it was a different issue.
+- The year of this object is the one given above. Do not call any other year the year of this object.
+  Years written in a catalogue entry describe the TYPE (all years it was made), not this object.
+- Only state a fact if a source states it. No guessing, no invented dates, people, numbers or events.
+  If the sources say little, write less: a short accurate label is better than a long one.
+- Paragraph 1: what the object is and what its design shows (from the catalogue).
+- Paragraph 2 (optional): one or two facts of context about the currency or period that the sources
+  give and that apply to this object.
+- 60 to 160 words in total. Plain language for visitors, no headings, no lists.
+
+Reply ONLY with JSON: {{"paragraphs": ["...", "..."]}}"""
+
+CHECK_PROMPT = """You are a strict fact-checker for a museum label about ONE {kind}.
+
+THE OBJECT (certain facts):
+{facts}
 
 SOURCES:
 {sources}
 
-Reply ONLY with JSON: {{"paragraphs": ["...", "..."]}}"""
+DRAFT LABEL:
+{draft}
+
+Check every sentence of the draft. A sentence is wrong if it contradicts the object facts, is not
+supported by the sources, or describes a different coin/note (another year, metal or issue) as if
+it were this one. Remove or correct wrong sentences using only the sources. Keep correct sentences as
+they are. Keep the language ({language}).
+
+Reply ONLY with JSON:
+{{"paragraphs": ["corrected label paragraphs"], "removed": ["short note on each thing you removed or changed"]}}"""
 
 
-def write_history(cfg: dict, kind: str, facts: str, sources_text: str) -> list[str]:
-    lang = {"en": "English", "ro": "Romanian", "fr": "French", "de": "German", "es": "Spanish", "it": "Italian"}.get(cfg["site"].get("language", "en"), "English")
-    out = chat(cfg, cfg["ollama"]["text_model"], HISTORY_PROMPT.format(kind="banknote" if kind == "note" else "coin", facts=facts, sources=sources_text[:12000], language=lang))
+def _paras(out) -> list[str]:
     paras = out.get("paragraphs", []) if isinstance(out, dict) else []
     return [p.strip() for p in paras if isinstance(p, str) and p.strip()]
+
+
+def write_history(cfg: dict, kind: str, facts: str, sources_text: str) -> tuple[list[str], list[str]]:
+    """Draft, then a second pass that fact-checks the draft against the same sources."""
+    lang = LANGS.get(cfg["site"].get("language", "en"), "English")
+    noun = "banknote" if kind == "note" else "coin"
+    src = sources_text[:12000]
+    model = cfg["ollama"]["text_model"]
+    draft = _paras(chat(cfg, model, HISTORY_PROMPT.format(kind=noun, facts=facts, sources=src, language=lang)))
+    if not draft:
+        return [], []
+    try:
+        out = chat(cfg, model, CHECK_PROMPT.format(kind=noun, facts=facts, sources=src, draft="\n\n".join(draft), language=lang))
+        checked = _paras(out)
+        removed = [str(r) for r in (out.get("removed") or []) if r] if isinstance(out, dict) else []
+        if checked:
+            return checked, removed
+    except Exception:
+        pass
+    return draft, []
