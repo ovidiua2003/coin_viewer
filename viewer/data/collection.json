@@ -3,6 +3,58 @@
  "subtitle": "Coins and banknotes in 3D",
  "items": [
   {
+   "id": "261202-75933e",
+   "kind": "note",
+   "name": "50 Lei",
+   "country": "Romania",
+   "year": 2005,
+   "denom": "50 Lei",
+   "comp": "Polymer",
+   "issuer": "Republic",
+   "size": "140 × 77 mm",
+   "catalogue": "P# 120",
+   "numista_url": "https://en.numista.com/201663",
+   "history": [
+    "The 50 Lei banknote, issued in 2005 by the Republic of Romania, is a polymer note featuring a portrait of Aurel Vlaicu, a pioneering Romanian airplane builder, who lived from 1882 to 1913. The obverse also includes a stylized airplane propeller, the Romanian coat of arms, and the BNR logo. The reverse showcases a mountain eagle head, a sketch of Vlaicu's II airplane, and an engine section, all symbolizing Romania's aviation heritage. The note's serial number is printed in black and red ink, with the first two digits representing the year of issue. This banknote commemorates the 100th anniversary of Romania's unification with Transylvania, as seen in the updated coat of arms design on the top-left of the note.",
+    "The 50 Lei banknote is part of Romania's fourth leu currency series, introduced in 1917. It is one of several denominations that have been part of Romania's monetary history, reflecting the country's economic and political developments over the decades. The polymer material and modern design of this note reflect Romania's efforts to modernize its currency system and combat counterfeiting."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/201663"
+    },
+    {
+     "title": "Wikipedia: Banknotes of the Romanian leu",
+     "url": "https://en.wikipedia.org/wiki/Banknotes_of_the_Romanian_leu"
+    },
+    {
+     "title": "Wikipedia: ISO 4217",
+     "url": "https://en.wikipedia.org/wiki/ISO_4217"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/front-full-1e71ff26be.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/front-small-f1b805ddca.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/back-full-df7b6794c0.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/back-small-6c257292fa.webp"
+    }
+   },
+   "aspect": 1.8384,
+   "render": {
+    "relief": 1.0,
+    "metal": "paper",
+    "edge": "reeded",
+    "thick": 0.14,
+    "align": "medal",
+    "curl": 0.12,
+    "edgeColor": "#bdbdbd",
+    "exposure": 0.95
+   }
+  },
+  {
    "id": "261202-fd7b5c",
    "kind": "coin",
    "name": "50 Bani",
