@@ -34,23 +34,24 @@
     "front": {
      "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/front-full-885c5e4830.webp",
      "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/front-small-128eba3686.webp",
-     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/front-normal-f4bcc77949.webp"
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/front-normal-046aff537d.webp"
     },
     "back": {
      "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/back-full-058811838b.webp",
      "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/back-small-252c425677.webp",
-     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/back-normal-d63f075cd6.webp"
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/back-normal-c0675d7d9c.webp"
     }
    },
    "render": {
-    "relief": 0.1,
+    "relief": 0.15,
     "metal": "cupronickel",
     "edge": "reeded",
     "thick": 0.22,
     "align": "medal",
     "curl": 0.12,
     "edgeColor": "#65615f",
-    "exposure": 0.45
+    "exposure": 0.45,
+    "reliefDetail": "soft"
    }
   },
   {
@@ -90,23 +91,24 @@
     "front": {
      "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/front-full-74e6a994be.webp",
      "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/front-small-21f9c8e2b4.webp",
-     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/front-normal-1ab26f66d5.webp"
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/front-normal-edfde1b9d5.webp"
     },
     "back": {
-     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/back-full-592ed43cad.webp",
-     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/back-small-227907ee43.webp",
-     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/back-normal-4648f20e02.webp"
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/back-full-9ffba3cb5e.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/back-small-603bc0c2ce.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/back-normal-246d5cafe8.webp"
     }
    },
    "render": {
-    "relief": 0.1,
+    "relief": -0.25,
     "metal": "bimetal",
     "edge": "lettered",
     "thick": 0.205,
     "align": "coin",
     "curl": 0.12,
     "edgeColor": "#868f9f",
-    "exposure": 1.0
+    "exposure": 1.0,
+    "reliefDetail": "soft"
    }
   },
   {
@@ -146,23 +148,24 @@
     "front": {
      "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/front-full-6cffb21644.webp",
      "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/front-small-912b9f7174.webp",
-     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/front-normal-4ce9b5ba03.webp"
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/front-normal-a1be8bbad7.webp"
     },
     "back": {
      "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/back-full-9d1c1b96f0.webp",
      "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/back-small-6ce758e9d5.webp",
-     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/back-normal-38d2e3e2b4.webp"
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/back-normal-5adeaf71e2.webp"
     }
    },
    "render": {
-    "relief": 0.1,
+    "relief": -0.45,
     "metal": "aluminium",
     "edge": "lettered",
     "thick": 0.3,
     "align": "coin",
     "curl": 0.12,
     "edgeColor": "#8995a8",
-    "exposure": 1.0
+    "exposure": 1.0,
+    "reliefDetail": "soft"
    }
   },
   {
@@ -254,23 +257,24 @@
     "front": {
      "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-fd7b5c/front-full-d5b91ec044.webp",
      "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-fd7b5c/front-small-dfbf76a14d.webp",
-     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-fd7b5c/front-normal-d118fbd1c6.webp"
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-fd7b5c/front-normal-b68257f7bf.webp"
     },
     "back": {
      "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-fd7b5c/back-full-2699a6ed66.webp",
      "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-fd7b5c/back-small-21bca673d1.webp",
-     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-fd7b5c/back-normal-4c2915f1f0.webp"
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-fd7b5c/back-normal-c65ffb12c2.webp"
     }
    },
    "render": {
-    "relief": 0.15,
+    "relief": -0.15,
     "metal": "cupronickel",
     "edge": "lettered",
     "thick": 0.16,
     "align": "medal",
     "curl": 0.12,
     "edgeColor": "#a0a39e",
-    "exposure": 1.15
+    "exposure": 1.15,
+    "reliefDetail": "soft"
    }
   }
  ]
