@@ -110,6 +110,62 @@
    }
   },
   {
+   "id": "261203-50adc2",
+   "kind": "coin",
+   "name": "500 Lei",
+   "country": "Romania",
+   "year": 1999,
+   "denom": "500 Lei",
+   "comp": "Aluminium",
+   "diam": 25,
+   "weight": 3.7,
+   "thickness": 3.2,
+   "edge": "Smooth with inscriptions and ♦ in between",
+   "issuer": "Republic",
+   "catalogue": "KM# 145, Schön# 161",
+   "numista_url": "https://en.numista.com/2690",
+   "history": [
+    "This is a 500 Lei coin from Romania, minted in 1999. It is made of aluminium, has a diameter of 25 mm, and weighs 3.7 g. The edge is smooth with inscriptions and ♦ in between. The obverse features Romania's coat of arms with an eagle and a shield, divided into five parts representing the five provinces. The reverse has the inscription 'ROMANIA 500 LEI'.",
+    "This coin represents the Romanian leu currency, which was introduced in 1867. The 500 Lei denomination was part of the currency's history, with various issues and materials used over the years. The 1999 coin is part of a series made from 1998 to 2006."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/2690"
+    },
+    {
+     "title": "Wikipedia: Coins of the Romanian leu",
+     "url": "https://en.wikipedia.org/wiki/Coins_of_the_Romanian_leu"
+    },
+    {
+     "title": "Wikipedia: Banknotes of the Romanian leu",
+     "url": "https://en.wikipedia.org/wiki/Banknotes_of_the_Romanian_leu"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/front-full-6cffb21644.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/front-small-912b9f7174.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/front-normal-4ce9b5ba03.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/back-full-9d1c1b96f0.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/back-small-6ce758e9d5.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-50adc2/back-normal-38d2e3e2b4.webp"
+    }
+   },
+   "render": {
+    "relief": 0.1,
+    "metal": "aluminium",
+    "edge": "lettered",
+    "thick": 0.3,
+    "align": "coin",
+    "curl": 0.12,
+    "edgeColor": "#8995a8",
+    "exposure": 1.0
+   }
+  },
+  {
    "id": "261202-75933e",
    "kind": "note",
    "name": "50 Lei",
