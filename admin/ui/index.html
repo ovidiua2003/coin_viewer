@@ -35,12 +35,28 @@
   </aside>
 
   <main id="editor">
-    <div class="welcome" id="welcome">
-      <h1>Add your first piece</h1>
-      <p>Photograph both sides on a plain background that contrasts with the item, then use <b>Add coin</b> or <b>Add banknote</b>. One photo with both sides in it works too.</p>
-    </div>
+    <section id="home" hidden>
+      <div class="hhead">
+        <div><h1>Your collection</h1><p class="help" id="hcount"></p></div>
+        <div class="tools" id="htools" role="group" aria-label="Filter and sort">
+          <button class="chip" data-hk="all" aria-pressed="true">All</button>
+          <button class="chip" data-hk="coin" aria-pressed="false">Coins</button>
+          <button class="chip" data-hk="note" aria-pressed="false">Banknotes</button>
+          <select id="hstate" aria-label="Status"><option value="all">Any status</option><option value="draft">Drafts</option><option value="changed">Waiting to publish</option><option value="live">On the site</option></select>
+          <select id="hsort" aria-label="Sort"><option value="added">Newest added</option><option value="old">Oldest year</option><option value="new">Newest year</option><option value="name">Name</option></select>
+          <input type="search" id="hq" placeholder="Search" aria-label="Search the collection">
+        </div>
+      </div>
+      <div class="welcome" id="hwelcome" hidden>
+        <h1>Add your first piece</h1>
+        <p>Photograph both sides on a plain background that contrasts with the item, then use <b>Add coin</b> or <b>Add banknote</b>, or <b>Phone</b> to photograph straight from your phone.</p>
+      </div>
+      <div class="hgrid" id="hgrid"></div>
+      <p class="help" id="hnone" hidden>Nothing matches these filters.</p>
+    </section>
 
     <div id="work" hidden>
+      <a class="back" href="#">&larr; All items</a>
       <div class="cols">
         <div class="left">
           <section class="panel">

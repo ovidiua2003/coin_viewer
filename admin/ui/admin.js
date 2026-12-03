@@ -1,5 +1,5 @@
 // CoinViewer admin UI. The 3D preview uses the same viewer-core.js as the public site.
-import { createStage, METALS, EDGES } from '/viewer/js/viewer-core.js';
+import { createStage, createThumbRenderer, METALS, EDGES } from '/viewer/js/viewer-core.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,8 +49,8 @@ function renderList() {
     || '<p class="help">No items yet.</p>';
 }
 $('#filter').addEventListener('input', renderList);
-$('#items').addEventListener('click', e => { const el = e.target.closest('.it'); if (el) select(el.dataset.id); });
-$('#items').addEventListener('keydown', e => { const el = e.target.closest('.it'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(el.dataset.id); } });
+$('#items').addEventListener('click', e => { const el = e.target.closest('.it'); if (el) location.hash = 'item-' + el.dataset.id; });
+$('#items').addEventListener('keydown', e => { const el = e.target.closest('.it'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = 'item-' + el.dataset.id; } });
 
 function setCur(item, { full = true } = {}) {
   cur = item;
@@ -62,7 +62,13 @@ function setCur(item, { full = true } = {}) {
 async function select(id) {
   await flush();
   const it = items.find(x => x.id === id);
-  if (it) setCur(it);
+  if (!it) { location.hash = ''; return; }
+  setCur(it);
+  // Coins made before the smoother relief maps: rebuild them once (soft detail, strength 1).
+  if (it.kind === 'coin' && !it.render.reliefDetail && it.images && it.images.front) {
+    try { const res = await api(`/api/items/${it.id}/relief`, { method: 'POST', json: { detail: 'soft', resetStrength: true } }); if (cur && cur.id === res.id) setCur(res); }
+    catch (e) { /* keep the old map */ }
+  }
 }
 
 /* ---------- autosave ---------- */
@@ -84,7 +90,7 @@ addEventListener('beforeunload', () => { if (pending) flush(); });
 
 /* ---------- editor ---------- */
 function renderEditor() {
-  $('#welcome').hidden = !!cur; $('#work').hidden = !cur;
+  $('#work').hidden = !cur;
   if (!cur) return;
   renderSides(); renderClues(); renderFields(); renderHistory(); renderLook(); renderState();
   $('#public').checked = !!cur.public;
@@ -247,7 +253,11 @@ function renderFields() {
     `<div class="${wide ? 'wide' : ''}"><label for="f-${k}">${l}</label><input id="f-${k}" data-f="${k}" value="${esc(cur.fields[k])}" placeholder="${esc(ph || '')}"></div>`).join('');
   $('#savedF').textContent = '';
 }
-$('#fields').addEventListener('input', e => { const k = e.target.dataset.f; if (k) { cur.fields[k] = e.target.value; saveSoon({ fields: { [k]: e.target.value } }); } });
+$('#fields').addEventListener('input', e => {
+  const k = e.target.dataset.f; if (!k) return;
+  cur.fields[k] = e.target.value; saveSoon({ fields: { [k]: e.target.value } });
+  if (k === 'diam' && cur.kind === 'coin' && cur.render.thickMm != null) setThick(+cur.render.thickMm);
+});
 
 /* ----- history ----- */
 function renderHistory() {
@@ -279,6 +289,14 @@ $('#draftHist').addEventListener('click', async e => {
 });
 
 /* ----- 3D look ----- */
+function diamMm() {
+  const d = parseFloat(String(cur.fields.diam || '').replace(',', '.'));
+  return d > 0 ? d : 25;
+}
+function thickMm() {
+  const r = cur.render;
+  return r.thickMm != null ? +r.thickMm : Math.round((r.thick || 0.14) * diamMm() / 2 * 100) / 100;
+}
 function renderLook() {
   const r = cur.render;
   const rng = (k, l, mn, mx, st) => `<div class="r"><label for="l-${k}">${l}</label><input type="range" id="l-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${r[k]}"><output id="lo-${k}">${(+r[k]).toFixed(2)}</output></div>`;
@@ -286,11 +304,34 @@ function renderLook() {
   $('#look').className = 'look';
   $('#look').innerHTML = cur.kind === 'coin'
     ? rng('relief', 'Relief (minus = invert)', -2.5, 2.5, 0.05) + sel('metal', 'Metal', Object.fromEntries(Object.entries(METALS).map(([k, v]) => [k, v.label]))) +
-      sel('edge', 'Edge', EDGES) + rng('thick', 'Thickness', 0.05, 0.3, 0.005) + sel('align', 'Flip style', { medal: 'Medal (side to side)', coin: 'Coin (top to bottom)' }) + rng('exposure', 'Shine', 0.3, 2, 0.05)
+      sel('reliefDetail', 'Relief detail', { soft: 'Soft (smoothest)', medium: 'Medium', fine: 'Fine (most detail)' }) +
+      sel('edge', 'Edge', EDGES) +
+      `<div class="r"><label for="l-thickMm">Thickness (mm)</label><input type="range" id="l-thickMm" data-k="thickMm" min="0.1" max="5" step="0.01" value="${thickMm()}"><input type="number" class="num" id="n-thickMm" data-k="thickMm" min="0.1" max="5" step="0.01" value="${thickMm().toFixed(2)}" aria-label="Thickness in millimetres"></div>` +
+      sel('align', 'Flip style', { medal: 'Medal (side to side)', coin: 'Coin (top to bottom)' }) + rng('exposure', 'Shine', 0.3, 2, 0.05)
     : rng('curl', 'Paper curl', 0, 0.4, 0.01) + rng('exposure', 'Brightness', 0.3, 2, 0.05);
 }
+function setThick(v) {
+  v = Math.min(5, Math.max(0.1, Math.round(v * 100) / 100));
+  const thick = Math.round(2 * v / diamMm() * 10000) / 10000;
+  cur.render.thickMm = v; cur.render.thick = thick;
+  stage.setRender({ thick });
+  saveSoon({ render: { thickMm: v, thick } });
+  return v;
+}
+$('#look').addEventListener('change', async e => {
+  if (e.target.dataset.k !== 'reliefDetail') return;
+  const sel = e.target; sel.disabled = true;
+  try { setCur(await api(`/api/items/${cur.id}/relief`, { method: 'POST', json: { detail: sel.value } })); }
+  catch (err) { alert(err.message); sel.disabled = false; }
+});
 $('#look').addEventListener('input', e => {
-  const k = e.target.dataset.k; if (!k) return;
+  const k = e.target.dataset.k; if (!k || k === 'reliefDetail') return;
+  if (k === 'thickMm') {
+    if (e.target.type === 'number' && (e.target.value === '' || isNaN(+e.target.value))) return;
+    const v = setThick(+e.target.value);
+    if (e.target.type === 'number') $('#l-thickMm').value = v; else $('#n-thickMm').value = v.toFixed(2);
+    return;
+  }
   const v = e.target.type === 'range' ? +e.target.value : e.target.value;
   cur.render[k] = v;
   const o = $('#lo-' + k); if (o) o.textContent = v.toFixed(2);
@@ -304,8 +345,9 @@ $('#del').addEventListener('click', async () => {
   if (!confirm('Delete this item? It moves to admin\\data\\trash and leaves the site on the next publish.')) return;
   pending = null;
   await api(`/api/items/${cur.id}`, { method: 'DELETE' });
+  thumbs.forget(cur.id);
   items = items.filter(i => i.id !== cur.id); cur = null;
-  if (items[0]) setCur(items[0]); else { renderList(); renderEditor(); }
+  renderList(); location.hash = '';
 });
 
 /* ---------- add item ---------- */
@@ -330,7 +372,7 @@ $('#addForm').addEventListener('submit', async e => {
   if (!fd.get('back')?.size) fd.delete('back');
   busy($('#addGo'), true, 'Working');
   $('#addMsg').textContent = 'Uploading, finding the piece and cropping. This takes a few seconds.';
-  try { const it = await api('/api/items', { method: 'POST', body: fd }); dlg.close(); await flush(); setCur(it); }
+  try { const it = await api('/api/items', { method: 'POST', body: fd }); dlg.close(); await flush(); items.unshift(it); location.hash = 'item-' + it.id; }
   catch (err) { $('#addMsg').textContent = 'Failed: ' + err.message; }
   busy($('#addGo'), false);
 });
@@ -352,15 +394,62 @@ $('#publishBtn').addEventListener('click', async e => {
   $('#pubLog').textContent = 'Uploading images to the bucket and updating the site…';
   $('#pubDlg').showModal();
   busy(e.target, true, 'Publishing');
-  try { const r = await api('/api/publish', { method: 'POST' }); $('#pubLog').textContent = r.log.join('\n'); items = await api('/api/items'); if (cur) setCur(items.find(i => i.id === cur.id) || items[0]); else renderList(); }
+  try { const r = await api('/api/publish', { method: 'POST' }); $('#pubLog').textContent = r.log.join('\n'); items = await api('/api/items'); if (cur && !$('#work').hidden) setCur(items.find(i => i.id === cur.id) || items[0]); else { renderList(); renderHome(); } }
   catch (err) { $('#pubLog').textContent = 'Publishing failed:\n' + err.message; }
   busy(e.target, false);
 });
+
+/* ---------- collection page (home) ---------- */
+const thumbs = createThumbRenderer(320);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hio = new IntersectionObserver(es => es.forEach(e => { e.target._vis = e.isIntersecting; }));
+let hfilt = 'all', hcards = [];
+function material(i) { return i.kind === 'note' ? 'Banknote' : (i.fields.comp || METALS[i.render.metal]?.label || 'Coin'); }
+function stateOf(i) { return !i.public ? 'draft' : !i.published_hash || i.changed ? 'changed' : 'live'; }
+function renderHome() {
+  const q = $('#hq').value.trim().toLowerCase(), st = $('#hstate').value, sort = $('#hsort').value;
+  const yr = i => parseInt(i.fields.year) || 0;
+  const list = items.filter(i => (hfilt === 'all' || i.kind === hfilt) && (st === 'all' || stateOf(i) === st) &&
+      (!q || JSON.stringify(i.fields).toLowerCase().includes(q)))
+    .sort((a, b) => sort === 'added' ? (b.created || 0) - (a.created || 0) : sort === 'old' ? yr(a) - yr(b) : sort === 'new' ? yr(b) - yr(a)
+      : String(a.fields.name || '').localeCompare(String(b.fields.name || '')));
+  const n = { draft: 0, changed: 0, live: 0 }; items.forEach(i => n[stateOf(i)]++);
+  $('#hcount').textContent = items.length ? `${items.length} pieces: ${n.live} on the site, ${n.changed} waiting to publish, ${n.draft} drafts` : '';
+  $('#hwelcome').hidden = items.length > 0; $('#htools').hidden = !items.length;
+  $('#hgrid').innerHTML = list.map(i => `<a class="hcard" href="#item-${esc(i.id)}"><div class="case"><canvas width="320" height="320" data-id="${esc(i.id)}"></canvas>${badge(i)}</div>
+    <div class="plac"><b>${esc(i.fields.name || 'Untitled ' + (i.kind === 'note' ? 'banknote' : 'coin'))}</b><span>${esc([i.fields.country, i.fields.year].filter(Boolean).join(', ') || 'Not identified yet')}</span><span>${esc(material(i))}</span></div></a>`).join('');
+  $('#hnone').hidden = !items.length || list.length > 0;
+  hio.disconnect();
+  hcards = [...$('#hgrid').querySelectorAll('canvas')].map(c => { c._vis = true; hio.observe(c); return { c, x: c.getContext('2d'), it: items.find(i => i.id === c.dataset.id) }; });
+}
+document.querySelectorAll('[data-hk]').forEach(b => b.addEventListener('click', () => { hfilt = b.dataset.hk; document.querySelectorAll('[data-hk]').forEach(o => o.setAttribute('aria-pressed', o === b)); renderHome(); }));
+['#hq', '#hstate', '#hsort'].forEach(id => $(id).addEventListener('input', renderHome));
+function homeLoop(t) {
+  requestAnimationFrame(homeLoop);
+  if ($('#home').hidden) return;
+  hcards.forEach((k, n) => { if (k.c._vis && k.it && k.it.preview) thumbs.draw(k.it.preview, k.x, reduce ? 0.5 : t * 0.0005 + n * 1.3); });
+}
+
+async function route() {
+  const h = location.hash.slice(1), id = h.startsWith('item-') ? h.slice(5) : '';
+  if (id) {
+    document.body.classList.remove('athome'); $('#home').hidden = true; stage.pause(false);
+    await select(id);
+  } else {
+    await flush();
+    document.body.classList.add('athome'); $('#home').hidden = false; $('#work').hidden = true; stage.pause(true);
+    cur = null; renderList();
+    items.forEach(i => thumbs.forget(i.id)); // rebuild cards so edits show
+    renderHome();
+  }
+}
 
 /* ---------- start ---------- */
 (async () => {
   loadStatus(); setInterval(loadStatus, 30000);
   items = await api('/api/items');
   renderList();
-  if (items[0]) setCur(items[0]); else renderEditor();
+  addEventListener('hashchange', route);
+  await route();
+  requestAnimationFrame(homeLoop);
 })();

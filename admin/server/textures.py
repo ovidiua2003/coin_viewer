@@ -37,42 +37,58 @@ def _ring_color(bgr, alpha):
     return col, d
 
 
-def normal_map(bgr: np.ndarray, size: int = 1024, circle: bool = True) -> np.ndarray:
-    """Approximate relief from the photo: fine light/dark detail -> height -> normals.
+RELIEF_DETAIL = {  # denoise strength, finest detail kept (px), dead zone for flat areas
+    "soft": (18, 3.5, 0.16),
+    "medium": (12, 2.2, 0.12),
+    "fine": (7, 1.3, 0.08),
+}
+
+
+def normal_map(bgr: np.ndarray, size: int = 1024, circle: bool = True, detail: str = "soft") -> np.ndarray:
+    """Approximate relief from the photo: design edges -> height -> normals.
 
     Not a true depth scan; raised design is usually brighter than the field, which this
-    assumes. The admin 'relief' slider scales it, and a negative value inverts it.
+    assumes (the admin 'relief' slider scales it; a negative value inverts it).
+    To avoid a grainy look, camera noise and surface texture are removed first:
+    non-local-means denoising, an edge-preserving filter, a band-pass that keeps the design
+    scale only, and a dead zone that keeps the flat field flat.
     """
+    h_den, s_fine, dead = RELIEF_DETAIL.get(detail, RELIEF_DETAIL["soft"])
     img = cv2.resize(bgr, (size, size), interpolation=cv2.INTER_AREA)
-    L = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)[:, :, 0].astype(np.float32) / 255.0
-    # remove broad lighting gradients, keep the design
-    hp = L - cv2.GaussianBlur(L, (0, 0), size / 40)
-    hp /= (hp.std() + 1e-6)
-    height = np.clip(hp, -2.5, 2.5) / 5 + 0.5
-    height = cv2.GaussianBlur(height, (0, 0), 1.2)
+    L = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)[:, :, 0]
+    L = cv2.fastNlMeansDenoising(L, None, h=h_den, templateWindowSize=7, searchWindowSize=21)
+    Lf = cv2.bilateralFilter(L.astype(np.float32) / 255, d=0, sigmaColor=0.1, sigmaSpace=3)
+    band = cv2.GaussianBlur(Lf, (0, 0), s_fine) - cv2.GaussianBlur(Lf, (0, 0), size / 28)
+    band /= (np.percentile(np.abs(band), 98) + 1e-6)
+    band = np.sign(band) * np.maximum(np.abs(band) - dead, 0) / (1 - dead)
+    height = (np.tanh(band * 1.2) * 0.35 + 0.5).astype(np.float32)
+    height = cv2.GaussianBlur(height, (0, 0), 1.0)
     if circle:
         yy, xx = np.mgrid[:size, :size]
         d = np.hypot(xx - size / 2, yy - size / 2) / (size / 2)
         bevel = np.clip((1.0 - d) / 0.03, 0, 1)  # rounded rim at the very edge
-        height = height * bevel + (1 - bevel) * 0.2
-    height = height.astype(np.float32)
-    k = 6.0
-    gx = cv2.Sobel(height, cv2.CV_32F, 1, 0, ksize=3)
-    gy = cv2.Sobel(height, cv2.CV_32F, 0, 1, ksize=3)
+        height = (height * bevel + (1 - bevel) * 0.2).astype(np.float32)
+    k = 5.0
+    gx = cv2.Sobel(height, cv2.CV_32F, 1, 0, ksize=5) / 16
+    gy = cv2.Sobel(height, cv2.CV_32F, 0, 1, ksize=5) / 16
     nx, ny, nz = -gx * k, gy * k, np.ones_like(height)  # OpenGL convention (green = up)
     n = np.sqrt(nx * nx + ny * ny + nz * nz)
     rgb = np.dstack([nx / n, ny / n, nz / n]) * 0.5 + 0.5
     return (rgb[:, :, ::-1] * 255).astype(np.uint8)  # to BGR for OpenCV
 
 
-def coin_textures(bgra: np.ndarray, out_dir: str, prefix: str) -> dict:
+def relief_file(bgr: np.ndarray, out_dir: str, prefix: str, detail: str = "soft") -> str:
+    return _save_webp(out_dir, f"{prefix}-normal", normal_map(bgr, detail=detail), 92)
+
+
+def coin_textures(bgra: np.ndarray, out_dir: str, prefix: str, detail: str = "soft") -> dict:
     os.makedirs(out_dir, exist_ok=True)
     bgr, alpha = bgra[:, :, :3].copy(), bgra[:, :, 3]
     col, d = _ring_color(bgr, alpha)
     bgr[alpha < 128] = col  # no dark halo when the texture is mipmapped
     full = _save_webp(out_dir, f"{prefix}-full", bgr, 90)
     small = _save_webp(out_dir, f"{prefix}-small", cv2.resize(bgr, (512, 512), interpolation=cv2.INTER_AREA), 85)
-    normal = _save_webp(out_dir, f"{prefix}-normal", normal_map(bgr), 92)
+    normal = relief_file(bgr, out_dir, prefix, detail)
     hex_col = "#%02x%02x%02x" % tuple(int(c) for c in col[::-1])
     return {"full": full, "small": small, "normal": normal, "edgeColor": hex_col}
 

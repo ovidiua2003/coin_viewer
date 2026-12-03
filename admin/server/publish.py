@@ -34,7 +34,14 @@ def to_viewer(item: dict, url_for) -> dict:
                      for side, imgs in item.get("images", {}).items()}
     if item.get("aspect"):
         out["aspect"] = item["aspect"]
-    out["render"] = item["render"]
+    r = dict(item["render"])
+    if item["kind"] == "coin" and r.get("thickMm"):  # 3D thickness from millimetres and the diameter
+        try:
+            diam = float(str(f.get("diam") or "").replace(",", ".")) or 25.0
+        except ValueError:
+            diam = 25.0
+        r["thick"] = round(2 * float(r["thickMm"]) / diam, 4)
+    out["render"] = r
     return out
 
 

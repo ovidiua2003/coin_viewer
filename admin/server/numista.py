@@ -134,7 +134,9 @@ def render_hints(t: dict) -> dict:
         hints["edge"] = "plain"
     try:
         if t.get("thickness") and t.get("size"):
-            hints["thick"] = round(max(0.05, min(0.3, 2 * float(t["thickness"]) / float(t["size"]))), 3)
+            hints["thick"] = round(2 * float(t["thickness"]) / float(t["size"]), 4)
+        if t.get("thickness"):
+            hints["thickMm"] = round(min(5.0, float(t["thickness"])), 2)
     except (TypeError, ValueError):
         pass
     return hints

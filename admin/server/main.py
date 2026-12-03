@@ -63,7 +63,7 @@ def process_side(item: dict, side: str) -> None:
         if name and os.path.exists(p) and name not in item.get("uploaded", []):
             os.remove(p)
     if item["kind"] == "coin":
-        t = textures.coin_textures(cut, out_dir, side)
+        t = textures.coin_textures(cut, out_dir, side, item["render"].get("reliefDetail", "soft"))
         if side == "front":
             item["render"]["edgeColor"] = t.pop("edgeColor")
         else:
@@ -178,6 +178,36 @@ def swap_sides(item_id: str):
         os.replace(tmp, b)
     if "front" in item["crop"]:
         process_side(item, "front")  # aspect (notes) and edge colour (coins) come from the front
+    store.save(item)
+    return with_urls(item)
+
+
+def regenerate_relief(item: dict, detail: str) -> None:
+    """Rebuild the relief (normal) maps of a coin from its colour textures."""
+    out_dir = item_path(item, "out")
+    for side, imgs in item.get("images", {}).items():
+        if not imgs or not imgs.get("full"):
+            continue
+        bgr = crop.read(os.path.join(out_dir, imgs["full"]))
+        old = imgs.get("normal")
+        imgs["normal"] = textures.relief_file(bgr, out_dir, side, detail)
+        if old and old != imgs["normal"] and old not in item.get("uploaded", []) and os.path.exists(os.path.join(out_dir, old)):
+            os.remove(os.path.join(out_dir, old))
+    item["render"]["reliefDetail"] = detail
+
+
+@app.post("/api/items/{item_id}/relief")
+def set_relief(item_id: str, body: dict = Body(...)):
+    """body: {"detail": "soft"|"medium"|"fine", "resetStrength": bool}"""
+    item = store.get(item_id)
+    if item["kind"] != "coin":
+        raise HTTPException(400, "Only coins have relief")
+    detail = body.get("detail", "soft")
+    if detail not in textures.RELIEF_DETAIL:
+        raise HTTPException(400, "detail must be soft, medium or fine")
+    regenerate_relief(item, detail)
+    if body.get("resetStrength"):
+        item["render"]["relief"] = 1.0
     store.save(item)
     return with_urls(item)
 
