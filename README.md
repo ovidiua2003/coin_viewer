@@ -95,6 +95,18 @@ packages (a few minutes); later runs start in seconds. The admin opens at http:/
 
 **Preview site** shows the full public site locally with all items, published or not.
 
+### Photographing with your phone
+Press **Phone** in the admin's top bar. Scan the QR code with your phone (same Wi-Fi as the PC)
+and enter the PIN shown. On the phone: pick Coin or Banknote, tap **Front** and take the photo. A crop
+screen opens: drag and pinch so the coin fills the circle (or the note fills the frame), then **Use crop**.
+Do the same for **Back**, then **Upload**. The photos go straight to the PC, where the exact outline is
+found automatically, and the phone is ready for the next piece (**Undo** removes the last upload). Identify, check and publish later on the PC as usual.
+
+- The phone can only add new pieces, and undo ones it captured in the last hour; the full admin opens only on the PC.
+- Set your own PIN in `admin/config.toml` under `[phone]`, or leave it empty for a random one.
+- If the phone can't connect: Windows Firewall must allow Python on **private** networks
+  (Windows asks the first time), and your home Wi-Fi should be set as a private network.
+
 ### Photo tips
 - Plain, matte background in a colour that contrasts with the piece (grey card for copper,
   dark cloth for silver).
