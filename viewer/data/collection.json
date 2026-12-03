@@ -3,6 +3,55 @@
  "subtitle": "Coins and banknotes in 3D",
  "items": [
   {
+   "id": "261203-ef7e9b",
+   "kind": "coin",
+   "name": "10 Centesimi",
+   "country": "Italy",
+   "year": 1893,
+   "denom": "10 Centesimi",
+   "comp": "Copper",
+   "diam": 30,
+   "weight": 10,
+   "thickness": 2,
+   "edge": "Plain",
+   "issuer": "Umberto I",
+   "catalogue": "KM# 27",
+   "numista_url": "https://en.numista.com/727",
+   "history": [
+    "This is a 10 Centesimi coin from Italy, issued in 1893 by King Umberto I. It's made of copper, has a diameter of 30 mm, and weighs 10 grams. The coin features a head of King Umberto I on the obverse and the inscription 'UMBERTO I RE D'ITALIA SPERANZA'. On the reverse, it shows the value '10 CENTESIMI' and the mintmark 'BI', indicating it was minted in Rome. The edge is plain."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/727"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-ef7e9b/front-full-1913fa048b.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-ef7e9b/front-small-309e65a731.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-ef7e9b/front-normal-155872b4ee.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-ef7e9b/back-full-af66f4cfef.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-ef7e9b/back-small-bd8877122c.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-ef7e9b/back-normal-371c253a31.webp"
+    }
+   },
+   "render": {
+    "relief": 0.05,
+    "metal": "bronze",
+    "edge": "plain",
+    "thick": 0.1333,
+    "align": "coin",
+    "curl": 0.12,
+    "edgeColor": "#594c4c",
+    "exposure": 1.0,
+    "reliefDetail": "soft",
+    "thickMm": 2.0
+   }
+  },
+  {
    "id": "261203-272ded",
    "kind": "coin",
    "name": "50 Drachmes",
