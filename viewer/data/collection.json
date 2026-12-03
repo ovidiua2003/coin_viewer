@@ -3,6 +3,113 @@
  "subtitle": "Coins and banknotes in 3D",
  "items": [
   {
+   "id": "261203-272ded",
+   "kind": "coin",
+   "name": "50 Drachmes",
+   "country": "Greece",
+   "year": 1986,
+   "denom": "50 Drachmai",
+   "comp": "Aluminium-nickel bronze (92% Copper, 6% Aluminium, 2% Nickel)",
+   "diam": 27.5,
+   "weight": 9,
+   "thickness": 2.25,
+   "edge": "Reeded",
+   "issuer": "Third Hellenic Republic",
+   "catalogue": "KM# 147, Schön# 152",
+   "numista_url": "https://en.numista.com/567",
+   "history": [
+    "This coin is a 50 Drachma from Greece, minted in 1986. It features a sailing trireme on the obverse and a bust of Homer on the reverse. The coin is made of aluminium-nickel bronze and has a reeded edge."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/567"
+    },
+    {
+     "title": "Wikipedia: Archaic Greece",
+     "url": "https://en.wikipedia.org/wiki/Archaic_Greece"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/front-full-885c5e4830.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/front-small-128eba3686.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/front-normal-f4bcc77949.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/back-full-058811838b.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/back-small-252c425677.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-272ded/back-normal-d63f075cd6.webp"
+    }
+   },
+   "render": {
+    "relief": 0.1,
+    "metal": "cupronickel",
+    "edge": "reeded",
+    "thick": 0.22,
+    "align": "medal",
+    "curl": 0.12,
+    "edgeColor": "#65615f",
+    "exposure": 0.45
+   }
+  },
+  {
+   "id": "261203-02c7ba",
+   "kind": "coin",
+   "name": "100 Lei",
+   "country": "Romania",
+   "year": 1991,
+   "denom": "100 Lei",
+   "comp": "Nickel plated steel",
+   "diam": 29.1,
+   "weight": 8.7,
+   "thickness": 2,
+   "edge": "Smooth with inscription",
+   "issuer": "Republic",
+   "catalogue": "KM# 111, Schön# 128",
+   "numista_url": "https://en.numista.com/2816",
+   "history": [
+    "This is a 1991 Romanian 100 Lei coin, made of nickel-plated steel. It features a portrait of Michael the Brave on the obverse and a denomination of 100 Lei with an oak and laurel branch on the reverse. The edge is smooth with the inscription 'ROMANIA *** ROMANIA *** ROMANIA ***'.",
+    "Romania introduced the 100 Lei coin in 1991 as part of its currency reform, following the adoption of the Romanian leu in 1990. This coin was part of a series that lasted until 2006, reflecting the country's transition from a socialist to a market economy."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/2816"
+    },
+    {
+     "title": "Wikipedia: Coins of the Romanian leu",
+     "url": "https://en.wikipedia.org/wiki/Coins_of_the_Romanian_leu"
+    },
+    {
+     "title": "Wikipedia: Banknotes of the Romanian leu",
+     "url": "https://en.wikipedia.org/wiki/Banknotes_of_the_Romanian_leu"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/front-full-74e6a994be.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/front-small-21f9c8e2b4.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/front-normal-1ab26f66d5.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/back-full-592ed43cad.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/back-small-227907ee43.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261203-02c7ba/back-normal-4648f20e02.webp"
+    }
+   },
+   "render": {
+    "relief": 0.1,
+    "metal": "bimetal",
+    "edge": "lettered",
+    "thick": 0.205,
+    "align": "coin",
+    "curl": 0.12,
+    "edgeColor": "#868f9f",
+    "exposure": 1.0
+   }
+  },
+  {
    "id": "261202-75933e",
    "kind": "note",
    "name": "50 Lei",
