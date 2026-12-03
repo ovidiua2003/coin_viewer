@@ -141,15 +141,15 @@
    ],
    "images": {
     "front": {
-     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/front-full-1e71ff26be.webp",
-     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/front-small-f1b805ddca.webp"
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/front-full-44246d26d2.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/front-small-a2ba020714.webp"
     },
     "back": {
-     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/back-full-df7b6794c0.webp",
-     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/back-small-6c257292fa.webp"
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/back-full-a368c7502f.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261202-75933e/back-small-ef7d62f18e.webp"
     }
    },
-   "aspect": 1.8384,
+   "aspect": 0.5439,
    "render": {
     "relief": 1.0,
     "metal": "paper",
