@@ -12,8 +12,9 @@ python -m pip install --quiet -r requirements.txt || goto :fail
 if not exist config.toml copy config.example.toml config.toml >nul
 echo.
 echo CoinViewer admin is running at http://localhost:8765  (close this window to stop it)
+echo On your phone: press "Phone" in the admin for the address and PIN.
 start "" /min cmd /c "timeout /t 4 >nul & start http://localhost:8765"
-python -m uvicorn server.main:app --host 127.0.0.1 --port 8765
+python -m uvicorn server.main:app --host 0.0.0.0 --port 8765
 echo.
 echo The admin server stopped. If that was unexpected, the error is shown above.
 pause

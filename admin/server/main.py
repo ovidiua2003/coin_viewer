@@ -18,9 +18,10 @@ from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import ai, config, crop, history, numista, publish, store, textures
+from . import ai, config, crop, history, numista, phone, publish, store, textures
 
 app = FastAPI(title="CoinViewer admin")
+phone.install(app)  # phone capture page + PIN guard for other devices
 os.makedirs(config.ITEMS_DIR, exist_ok=True)
 
 

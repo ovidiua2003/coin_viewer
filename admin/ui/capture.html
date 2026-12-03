@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d1416">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Coin Capture</title>
+<link rel="stylesheet" href="/ui/capture.css">
+</head>
+<body>
+<header><b>Coin Capture</b><span id="count"></span></header>
+
+<main>
+  <section id="lock" hidden>
+    <h1>Enter the PIN</h1>
+    <p class="help">It's shown in the admin on your PC, under <b>Phone</b>.</p>
+    <form id="pinForm">
+      <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="12" aria-label="PIN" placeholder="PIN">
+      <button class="btn main">Unlock</button>
+    </form>
+    <p class="msg" id="pinMsg"></p>
+  </section>
+
+  <section id="shoot" hidden>
+    <div class="seg" role="group" aria-label="Type">
+      <button data-kind="coin" aria-pressed="true">Coin</button>
+      <button data-kind="note" aria-pressed="false">Banknote</button>
+    </div>
+    <div class="slots">
+      <label class="slot" id="slotF"><input type="file" accept="image/*" capture="environment" data-side="front">
+        <img alt=""><span><b>Front</b><small>Tap to photograph</small></span></label>
+      <label class="slot" id="slotB"><input type="file" accept="image/*" capture="environment" data-side="back">
+        <img alt=""><span><b>Back</b><small>Tap to photograph</small></span></label>
+    </div>
+    <button class="btn main big" id="save" disabled>Upload</button>
+    <div class="bar" id="bar" hidden><i id="barFill"></i></div>
+    <p class="msg" id="msg"></p>
+    <p class="help">Plain background that contrasts with the piece. Fill most of the frame, hold the phone flat above it, no flash on shiny coins.</p>
+  </section>
+
+  <section id="recentBox" hidden>
+    <h2>Recent captures</h2>
+    <div class="recent" id="recent"></div>
+  </section>
+</main>
+<script src="/ui/capture-crop.js"></script>
+<script src="/ui/capture.js"></script>
+</body>
+</html>

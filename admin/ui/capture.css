@@ -1,0 +1,50 @@
+/* Phone capture page: one-handed, big targets, the dark display-case colours of the site. */
+:root{color-scheme:dark;--bg:#170b0e;--case:#2a1318;--ink:#f4ede8;--muted:#cdb9b5;--acc:#ff8a65;--line:rgba(255,255,255,.15)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+header b{font:700 22px/1 Georgia,serif}
+header span{color:var(--muted);font-size:14px}
+main{padding:18px 18px calc(24px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+h1{font:700 30px/1.1 Georgia,serif;margin:8px 0 6px}
+h2{font-size:16px;margin:28px 0 10px;color:var(--muted)}
+.help{color:var(--muted);font-size:14px}
+.msg{min-height:1.4em;color:var(--acc);font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--case);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;margin-top:10px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#2b0f08}
+.btn.big{min-height:60px;font-size:18px}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45}
+#pinForm{display:flex;gap:10px}
+#pin{flex:1;min-height:56px;font-size:26px;letter-spacing:.2em;text-align:center;border-radius:12px;border:1px solid var(--line);background:var(--case);color:var(--ink)}
+#pinForm .btn{width:auto;padding:0 22px;margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--case);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{min-height:48px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slot{position:relative;aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 35%,#3d1d23,var(--case) 70%);cursor:pointer}
+.slot input{position:absolute;inset:0;opacity:0}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.slot.has{border-style:solid;border-color:var(--acc)}
+.slot.has img{display:block}
+.slot.has span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);padding:6px}
+.slot span b{display:block;font-size:18px}
+.slot span small{color:var(--muted)}
+.bar{height:8px;background:var(--case);border-radius:4px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.recent{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.recent img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--case);border-radius:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+body.noscroll{overflow:hidden}
+.cropper{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}
+.ctop{padding:calc(10px + env(safe-area-inset-top)) 16px 8px;display:flex;flex-direction:column;gap:2px}
+.ctop b{font-size:18px}
+.ctop span{color:var(--muted);font-size:14px}
+.cropper canvas{flex:1;width:100%;min-height:0;touch-action:none;display:block}
+.cbot{padding:8px 16px calc(14px + env(safe-area-inset-bottom));background:var(--bg)}
+.zrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;color:var(--muted);font-size:14px}
+.zrow input{width:100%;height:36px;accent-color:var(--acc)}
+.crow3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.crow3 .btn{min-height:48px;font-size:15px}
+.link{background:none;border:0;padding:0 2px;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:32px}

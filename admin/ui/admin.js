@@ -335,6 +335,17 @@ $('#addForm').addEventListener('submit', async e => {
   busy($('#addGo'), false);
 });
 
+/* ---------- phone ---------- */
+$('#phoneBtn').addEventListener('click', async () => {
+  try {
+    const p = await api('/api/phone/info');
+    $('#phoneUrl').textContent = p.url; $('#phonePin').textContent = p.pin;
+    $('#qr').innerHTML = '';
+    if (window.QRCode) new QRCode($('#qr'), { text: p.url, width: 220, height: 220 });
+    $('#phoneDlg').showModal();
+  } catch (err) { alert(err.message); }
+});
+
 /* ---------- publish ---------- */
 $('#publishBtn').addEventListener('click', async e => {
   await flush();
