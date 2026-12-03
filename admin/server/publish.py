@@ -108,9 +108,15 @@ def run(cfg: dict) -> list[str]:
         "items": [to_viewer(i, lambda iid, name: f"{base}{iid}/{name}") for i in items],
     }
     path = os.path.join(config.VIEWER_DIR, "data", "collection.json")
-    with open(path, "w", encoding="utf-8") as f:
+    # newline="\n": same bytes on Windows and in git, so git only sees real changes
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(collection, f, ensure_ascii=False, indent=1)
+        f.write("\n")
     log.append(f"collection.json written with {len(items)} item(s)")
+    drafts = [i for i in store.all_items() if not i.get("public")]
+    if drafts:
+        names = ", ".join((i["fields"].get("name") or "Untitled") + (f" ({i['fields']['year']})" if i["fields"].get("year") else "") for i in drafts)
+        log.append(f"Not included, still drafts: {names}. Tick 'Show on the public site' on each, then publish again.")
 
     if cfg["publish"].get("git_push", True):
         if not git_status()["ok"]:

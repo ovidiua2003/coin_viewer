@@ -105,3 +105,4 @@ pre{white-space:pre-wrap;background:#f6f2ef;padding:12px;border-radius:8px;max-h
 .qr img,.qr canvas{width:220px;height:220px}
 .addr{text-align:center;font-size:18px;overflow-wrap:anywhere}
 .pinv{font-size:24px;letter-spacing:.15em}
+.chk.pub{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#fdf1ec;font-weight:600}
