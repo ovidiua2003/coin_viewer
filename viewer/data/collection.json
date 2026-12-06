@@ -52,6 +52,63 @@
    }
   },
   {
+   "id": "261206-81117f",
+   "kind": "coin",
+   "name": "1 Leu",
+   "country": "Romania",
+   "year": 1966,
+   "denom": "1 Leu",
+   "comp": "Nickel clad steel (95% Steel, 5% Nickel)",
+   "diam": 24.6,
+   "weight": 5.06,
+   "thickness": 1.55,
+   "edge": "Plain",
+   "issuer": "Socialist Republic",
+   "catalogue": "KM# 95, Schön# 117",
+   "numista_url": "https://en.numista.com/838",
+   "history": [
+    "This is a 1966 Romanian 1 Leu coin, made of nickel-clad steel (95% steel, 5% nickel). It has a diameter of 24.6 mm and weighs 5.06 g. The obverse shows the arms of the Socialist Republic of Romania above the date and inscription 'REPUBLICA SOCIALISTA ROMANIA'. The reverse depicts a farm scene with a tractor and the sun behind two mountains, with the inscription '1 LEU'. The edge is plain."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/838"
+    },
+    {
+     "title": "Wikipedia: Coins of the Romanian leu",
+     "url": "https://en.wikipedia.org/wiki/Coins_of_the_Romanian_leu"
+    },
+    {
+     "title": "Wikipedia: Banknotes of the Romanian leu",
+     "url": "https://en.wikipedia.org/wiki/Banknotes_of_the_Romanian_leu"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-81117f/front-full-4154c80bbf.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-81117f/front-small-babac07c45.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-81117f/front-normal-aab911fe6f.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-81117f/back-full-2fb0fd5b92.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-81117f/back-small-a559ee30c5.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-81117f/back-normal-952f46ec9d.webp"
+    }
+   },
+   "render": {
+    "relief": 0.1,
+    "metal": "cupronickel",
+    "edge": "plain",
+    "thick": 0.126,
+    "align": "medal",
+    "curl": 0.12,
+    "edgeColor": "#4e4e4e",
+    "exposure": 1.45,
+    "reliefDetail": "medium",
+    "thickMm": 1.55
+   }
+  },
+  {
    "id": "261206-aaff63",
    "kind": "coin",
    "name": "5 Forint",
