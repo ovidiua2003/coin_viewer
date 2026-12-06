@@ -52,6 +52,64 @@
    }
   },
   {
+   "id": "261206-aaff63",
+   "kind": "coin",
+   "name": "5 Forint",
+   "country": "Hungary",
+   "year": 1982,
+   "denom": "5 Forint",
+   "comp": "Copper-nickel",
+   "diam": 23.4,
+   "weight": 5,
+   "thickness": 1.6,
+   "edge": "Milled",
+   "issuer": "People's Republic",
+   "catalogue": "KM# 635, Schön# 95a",
+   "numista_url": "https://en.numista.com/4056",
+   "history": [
+    "This is a 5 Forint coin from Hungary, issued in 1989. It features Lajos Kossuth on the obverse and a small shield with the denomination and year on the reverse. The coin is made of copper-nickel and has a milled edge.",
+    "The Hungarian forint underwent significant changes in the 1980s due to economic reforms and inflation. This coin, like others of its type, was part of the currency's evolution during this period."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/4056"
+    },
+    {
+     "title": "Wikipedia: Banknotes of the Hungarian forint",
+     "url": "https://en.wikipedia.org/wiki/Banknotes_of_the_Hungarian_forint"
+    },
+    {
+     "title": "Wikipedia: Austro-Hungarian gulden",
+     "url": "https://en.wikipedia.org/wiki/Austro-Hungarian_gulden"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-aaff63/front-full-d9de6a2319.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-aaff63/front-small-f47cb4bbdb.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-aaff63/front-normal-2e2baef66f.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-aaff63/back-full-530de5eef2.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-aaff63/back-small-d08a6d0aec.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-aaff63/back-normal-07fe065349.webp"
+    }
+   },
+   "render": {
+    "relief": 0.25,
+    "metal": "cupronickel",
+    "edge": "reeded",
+    "thick": 0.1368,
+    "align": "medal",
+    "curl": 0.12,
+    "edgeColor": "#5a5e6c",
+    "exposure": 1.0,
+    "reliefDetail": "medium",
+    "thickMm": 1.6
+   }
+  },
+  {
    "id": "261203-272ded",
    "kind": "coin",
    "name": "50 Drachmes",
