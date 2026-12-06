@@ -273,6 +273,64 @@
    }
   },
   {
+   "id": "261206-dfaf74",
+   "kind": "coin",
+   "name": "20 Forint",
+   "country": "Hungary",
+   "year": 1982,
+   "denom": "20 Forint",
+   "comp": "Copper-nickel",
+   "diam": 26.8,
+   "weight": 7.05,
+   "thickness": 1.75,
+   "edge": "Milled",
+   "issuer": "People's Republic",
+   "catalogue": "KM# 630, Schön# 128",
+   "numista_url": "https://en.numista.com/1995",
+   "history": [
+    "This is a 20 Forint coin from Hungary, minted in 1982. It features a milled edge and is made of copper-nickel. The obverse shows a head of György Dózsa, an insurgent serf leader, looking to the left, wearing a hat, with the inscription 'MAGYAR NÉPKÖZTÁRSASÁG DÓZSA'. The reverse displays the denomination '20 FORINT' surrounded by a wreath and the Hungarian socialist coat of arms.",
+    "This coin represents the period of the People's Republic of Hungary, a time when the country was under socialist rule. The Hungarian forint was the currency of this era, and this coin is part of the series issued during the 1980s."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/1995"
+    },
+    {
+     "title": "Wikipedia: Banknotes of the Hungarian forint",
+     "url": "https://en.wikipedia.org/wiki/Banknotes_of_the_Hungarian_forint"
+    },
+    {
+     "title": "Wikipedia: Austro-Hungarian gulden",
+     "url": "https://en.wikipedia.org/wiki/Austro-Hungarian_gulden"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-dfaf74/front-full-148e8c823c.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-dfaf74/front-small-4eea2f3802.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-dfaf74/front-normal-42e6764610.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-dfaf74/back-full-ec90674ecc.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-dfaf74/back-small-9a4c13e7c9.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-dfaf74/back-normal-499d4f3908.webp"
+    }
+   },
+   "render": {
+    "relief": 0.15,
+    "metal": "cupronickel",
+    "edge": "reeded",
+    "thick": 0.0739,
+    "align": "medal",
+    "curl": 0.12,
+    "edgeColor": "#595959",
+    "exposure": 0.3,
+    "reliefDetail": "medium",
+    "thickMm": 0.99
+   }
+  },
+  {
    "id": "261206-aaff63",
    "kind": "coin",
    "name": "5 Forint",
