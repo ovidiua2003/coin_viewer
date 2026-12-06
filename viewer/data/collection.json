@@ -162,6 +162,59 @@
    }
   },
   {
+   "id": "261206-9dee43",
+   "kind": "coin",
+   "name": "20 Lire",
+   "country": "Italy",
+   "year": 1978,
+   "denom": "20 Lire",
+   "comp": "Bronzital (92% Copper, 6% Aluminium, 2% Nickel)",
+   "diam": 21.25,
+   "weight": 3.6,
+   "thickness": 1.67,
+   "edge": "Reeded (1957-1959)\r\nSmooth (1968-2001)",
+   "issuer": "Republic",
+   "catalogue": "KM# 97, Schön# 94",
+   "numista_url": "https://en.numista.com/1113",
+   "history": [
+    "This is a 1978 Italian 20 Lire coin made of Bronzital (92% copper, 6% aluminum, 2% nickel). It features a woman's head on the obverse with wheat sprigs in her hair, and the reverse shows an oak branch with the denomination 'L.20'. The coin's edge was reeded from 1957 to 1959 and smooth from 1968 to 2001."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/1113"
+    },
+    {
+     "title": "Wikipedia: Coins of the Italian lira",
+     "url": "https://en.wikipedia.org/wiki/Coins_of_the_Italian_lira"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-9dee43/front-full-e1914e399f.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-9dee43/front-small-778d301ea8.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-9dee43/front-normal-52fbde6f4f.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-9dee43/back-full-96977a8722.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-9dee43/back-small-a65ecdeab8.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-9dee43/back-normal-9aa6c063d3.webp"
+    }
+   },
+   "render": {
+    "relief": 0.3,
+    "metal": "cupronickel",
+    "edge": "reeded",
+    "thick": 0.1572,
+    "align": "coin",
+    "curl": 0.12,
+    "edgeColor": "#62503e",
+    "exposure": 1.0,
+    "reliefDetail": "soft",
+    "thickMm": 1.67
+   }
+  },
+  {
    "id": "261206-aaff63",
    "kind": "coin",
    "name": "5 Forint",
