@@ -130,3 +130,14 @@ body.athome .list{display:none}
 .look .num{width:100%;min-height:34px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.tools input{width:100%}}
 @media(prefers-reduced-motion:reduce){.hcard{transition:none}}
+/* colour correction */
+.colour{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:0 10px 10px}
+.colour summary{min-height:40px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:14px}
+.cwrap{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:start}
+.cprev{width:100%;height:auto;border-radius:6px;background:var(--case);cursor:pointer;touch-action:none}
+.crow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.8em;gap:6px;align-items:center;font-size:13px}
+.crow label{margin:0;font-weight:500}
+.crow output{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+.csl .help{margin:6px 0 0;font-size:12.5px}
+.chk.inl{margin:0;font-size:14px;font-weight:500}
+@media(max-width:520px){.cwrap{grid-template-columns:minmax(0,1fr)}}

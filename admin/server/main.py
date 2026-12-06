@@ -18,7 +18,7 @@ from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import ai, config, crop, history, numista, phone, publish, store, textures
+from . import ai, color, config, crop, history, numista, phone, publish, store, textures
 
 app = FastAPI(title="CoinViewer admin")
 phone.install(app)  # phone capture page + PIN guard for other devices
@@ -46,7 +46,18 @@ def with_urls(item: dict) -> dict:
     out["urls"] = {
         "photos": {s: f"/media/{item['id']}/{p['file']}" for s, p in item.get("photos", {}).items()},
         "crops": {s: f"/media/{item['id']}/crop_{s}.jpg?v={v}" for s in item.get("crop", {})},
+        "raw": {},
     }
+    for s in item.get("crop", {}):
+        raw = item_path(item, f"crop_{s}_raw.jpg")
+        if not os.path.exists(raw):  # items made before colour correction existed
+            try:
+                spec = item["crop"][s]
+                textures.preview_jpeg(crop.crop(crop.read(item_path(item, item["photos"][spec.get("source", s)]["file"])), spec), raw, 600)
+            except Exception:
+                continue
+        out["urls"]["raw"][s] = f"/media/{item['id']}/crop_{s}_raw.jpg?v={v}"
+    out["adjust"] = {s: color.clean(a) for s, a in item.get("adjust", {}).items()}
     out["preview"] = publish.to_viewer(item, publish.local_url)
     out["changed"] = item.get("public") and item.get("published_hash") != publish.fingerprint(item)
     return out
@@ -57,6 +68,8 @@ def process_side(item: dict, side: str) -> None:
     spec = item["crop"][side]
     img = crop.read(item_path(item, item["photos"][spec.get("source", side)]["file"]))
     cut = crop.crop(img, spec)
+    textures.preview_jpeg(cut, item_path(item, f"crop_{side}_raw.jpg"), 600)  # before colour correction, for the live preview
+    cut = color.apply(cut, item.get("adjust", {}).get(side))
     out_dir = item_path(item, "out")
     for name in (item.get("images", {}).get(side) or {}).values():  # remove stale local files
         p = os.path.join(out_dir, name)
@@ -162,20 +175,36 @@ def set_crop(item_id: str, side: str, spec: dict = Body(...)):
     return with_urls(item)
 
 
+@app.post("/api/items/{item_id}/adjust/{side}")
+def set_adjust(item_id: str, side: str, body: dict = Body(...)):
+    """Colour correction for one side. body: warmth, tint, exposure, contrast, saturation, both (bool)."""
+    item = store.get(item_id)
+    if side not in item["crop"]:
+        raise HTTPException(400, "No photo for that side")
+    a = color.clean(body)
+    sides = [side] + ([o for o in ("front", "back") if o != side and o in item["crop"]] if body.get("both") else [])
+    for s in sides:
+        item.setdefault("adjust", {})[s] = a
+        process_side(item, s)
+    store.save(item)
+    return with_urls(item)
+
+
 @app.post("/api/items/{item_id}/swap")
 def swap_sides(item_id: str):
     item = store.get(item_id)
-    for key in ("crop", "images"):
+    for key in ("crop", "images", "adjust"):
         d = item.get(key, {})
         d["front"], d["back"] = d.get("back"), d.get("front")
         item[key] = {k: v for k, v in d.items() if v}
-    f, b, tmp = item_path(item, "crop_front.jpg"), item_path(item, "crop_back.jpg"), item_path(item, "crop_tmp.jpg")
-    if os.path.exists(f):
-        os.replace(f, tmp)
-    if os.path.exists(b):
-        os.replace(b, f)
-    if os.path.exists(tmp):
-        os.replace(tmp, b)
+    for suffix in ("", "_raw"):
+        f, b, tmp = item_path(item, f"crop_front{suffix}.jpg"), item_path(item, f"crop_back{suffix}.jpg"), item_path(item, "crop_tmp.jpg")
+        if os.path.exists(f):
+            os.replace(f, tmp)
+        if os.path.exists(b):
+            os.replace(b, f)
+        if os.path.exists(tmp):
+            os.replace(tmp, b)
     if "front" in item["crop"]:
         process_side(item, "front")  # aspect (notes) and edge colour (coins) come from the front
     store.save(item)

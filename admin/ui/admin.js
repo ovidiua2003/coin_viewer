@@ -124,10 +124,96 @@ function renderSides() {
         : `<div class="sidebtns"><button class="btn small ghost" data-turn="${side}" data-d="-90">Turn left</button><button class="btn small ghost" data-turn="${side}" data-d="90">Turn right</button><span class="help" id="ro-${side}" style="margin:0">${spec.rotation || 0}°</span></div>`}
       <div class="sidebtns"><button class="btn small main" data-apply="${side}">Apply</button>
         <span class="btn small ghost file">Replace photo<input type="file" accept="image/*" data-up="${side}"></span></div>
-      <div class="result">${cur.urls.crops[side] ? `<img src="${esc(cur.urls.crops[side])}" alt="Cropped ${side}">` : ''}<span>Detected by: ${esc(spec.method || 'you')}. Result shown left.</span></div></div>`;
+      <div class="result">${cur.urls.crops[side] ? `<img src="${esc(cur.urls.crops[side])}" alt="Cropped ${side}">` : ''}<span>Detected by: ${esc(spec.method || 'you')}. Result shown left.</span></div>
+      ${colourHTML(side)}</div>`;
   }).join('');
   document.querySelectorAll('#sides svg').forEach(svg => { drawOverlay(svg); hookOverlay(svg); });
+  ['front', 'back'].forEach(side => { if (cur.crop[side]) initColour(side); });
 }
+
+/* ----- colour correction (same maths as server/color.py) ----- */
+const CDEF = { warmth: 0, tint: 0, exposure: 0, contrast: 0, saturation: 1 };
+const CSL = [['warmth', 'Warmth', -1, 1], ['tint', 'Tint', -1, 1], ['exposure', 'Brightness', -1, 1], ['contrast', 'Contrast', -0.5, 1], ['saturation', 'Colour amount', 0, 2]];
+const col = {}, colRaw = {}, colOpen = new Set();
+const isDefault = a => Object.keys(CDEF).every(k => Math.abs((a[k] ?? CDEF[k]) - CDEF[k]) < 1e-4);
+function colourHTML(side) {
+  const a = col[side] = { ...CDEF, ...((cur.adjust || {})[side] || {}) }, adj = !isDefault(a);
+  return `<details class="colour" data-cside="${side}"${adj || colOpen.has(side) ? ' open' : ''}><summary>Colour${adj ? ' (adjusted)' : ''}</summary>
+    <div class="cwrap"><canvas class="cprev" id="cp-${side}" title="Press and hold to see the original"></canvas>
+    <div class="csl">${CSL.map(([k, l, mn, mx]) => `<div class="crow"><label for="c-${side}-${k}">${l}</label><input type="range" id="c-${side}-${k}" data-col="${side}" data-ck="${k}" min="${mn}" max="${mx}" step="0.01" value="${a[k]}"><output id="co-${side}-${k}">${(+a[k]).toFixed(2)}</output></div>`).join('')}
+    <p class="help">Warmth: left removes a yellow cast. Tint: right removes a green cast. Press and hold the picture to compare with the original.</p></div></div>
+    <div class="sidebtns"><button class="btn small" data-cauto="${side}">Auto colour</button><button class="btn small" data-cmetal="${side}">Neutral metal</button><button class="btn small ghost" data-creset="${side}">Reset</button></div>
+    <div class="sidebtns"><button class="btn small main" data-capply="${side}">Apply colour</button>${cur.crop.front && cur.crop.back ? `<label class="chk inl"><input type="checkbox" data-cboth="${side}" checked> Same for both sides</label>` : ''}</div>
+  </details>`;
+}
+function initColour(side) {
+  const url = cur.urls.raw && cur.urls.raw[side], cv = $('#cp-' + side);
+  if (!url || !cv) return;
+  const img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 360 / Math.max(img.width, img.height));
+    cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+    const x = cv.getContext('2d'); x.drawImage(img, 0, 0, cv.width, cv.height);
+    colRaw[side] = x.getImageData(0, 0, cv.width, cv.height);
+    drawColour(side);
+  };
+  img.src = url;
+}
+function adjustPixels(src, a) {
+  const L = [0.2126, 0.7152, 0.0722], g = [1 + 0.3 * a.warmth, 1 - 0.3 * a.tint, 1 - 0.3 * a.warmth];
+  const n = g[0] * L[0] + g[1] * L[1] + g[2] * L[2], f = Math.pow(2, a.exposure), c = 1 + a.contrast, sat = a.saturation;
+  const gr = g[0] / n * f, gg = g[1] / n * f, gb = g[2] / n * f;
+  const out = new ImageData(src.width, src.height), d = src.data, o = out.data;
+  for (let i = 0; i < d.length; i += 4) {
+    let r = (d[i] / 255 * gr - 0.5) * c + 0.5, gn = (d[i + 1] / 255 * gg - 0.5) * c + 0.5, b = (d[i + 2] / 255 * gb - 0.5) * c + 0.5;
+    const y = r * L[0] + gn * L[1] + b * L[2];
+    r = y + (r - y) * sat; gn = y + (gn - y) * sat; b = y + (b - y) * sat;
+    o[i] = Math.min(255, Math.max(0, r * 255)); o[i + 1] = Math.min(255, Math.max(0, gn * 255)); o[i + 2] = Math.min(255, Math.max(0, b * 255)); o[i + 3] = 255;
+  }
+  return out;
+}
+function drawColour(side, original) {
+  const cv = $('#cp-' + side), raw = colRaw[side]; if (!cv || !raw) return;
+  cv.getContext('2d').putImageData(original ? raw : adjustPixels(raw, col[side]), 0, 0);
+}
+function autoColour(side) { // grey-world, as server/color.py auto()
+  const raw = colRaw[side]; if (!raw) return;
+  const { width: w, height: h, data: d } = raw, circle = cur.kind === 'coin';
+  let R = 0, G = 0, B = 0, n = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (circle && Math.hypot(x - w / 2, y - h / 2) >= 0.9 * Math.min(w, h) / 2) continue;
+    const i = (y * w + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2];
+    if (Math.max(r, g, b) >= 250 || Math.min(r, g, b) <= 15) continue;
+    R += r; G += g; B += b; n++;
+  }
+  if (n < 100) return;
+  R /= n; G /= n; B /= n;
+  const warmth = Math.max(-1, Math.min(1, (B - R) / (0.3 * (R + B))));
+  const tint = Math.max(-1, Math.min(1, (1 - (1 + 0.3 * warmth) * R / G) / 0.3));
+  setColour(side, { warmth, tint });
+}
+function setColour(side, vals) {
+  Object.assign(col[side], vals);
+  for (const k of Object.keys(vals)) { const r = $(`#c-${side}-${k}`); if (r) r.value = col[side][k]; const o = $(`#co-${side}-${k}`); if (o) o.textContent = (+col[side][k]).toFixed(2); }
+  drawColour(side);
+}
+$('#sides').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('details.colour'); if (d) d.open ? colOpen.add(d.dataset.cside) : colOpen.delete(d.dataset.cside); }, true);
+$('#sides').addEventListener('input', e => { const side = e.target.dataset.col; if (side) setColour(side, { [e.target.dataset.ck]: +e.target.value }); });
+$('#sides').addEventListener('pointerdown', e => { if (e.target.classList.contains('cprev')) drawColour(e.target.id.slice(3), true); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(t => $('#sides').addEventListener(t, e => { if (e.target.classList && e.target.classList.contains('cprev')) drawColour(e.target.id.slice(3)); }, true));
+$('#sides').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.cauto) autoColour(b.dataset.cauto);
+  if (b.dataset.cmetal) { autoColour(b.dataset.cmetal); setColour(b.dataset.cmetal, { saturation: 0.15 }); }
+  if (b.dataset.creset) setColour(b.dataset.creset, { ...CDEF });
+  if (b.dataset.capply) {
+    const side = b.dataset.capply, both = !!document.querySelector(`[data-cboth="${side}"]`)?.checked;
+    await flush();
+    busy(b, true, 'Applying');
+    try { setCur(await api(`/api/items/${cur.id}/adjust/${side}`, { method: 'POST', json: { ...col[side], both } })); }
+    catch (err) { alert(err.message); busy(b, false); }
+  }
+});
 function drawOverlay(svg) {
   const side = svg.dataset.side, s = edit[side], ph = cur.photos[s.source];
   const hr = Math.max(ph.w, ph.h) * 0.013, sw = Math.max(ph.w, ph.h) * 0.004;
