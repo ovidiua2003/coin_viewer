@@ -162,6 +162,64 @@
    }
   },
   {
+   "id": "261206-1418fa",
+   "kind": "coin",
+   "name": "25 Bani",
+   "country": "Romania",
+   "year": 1966,
+   "denom": "25 Bani",
+   "comp": "Nickel clad steel",
+   "diam": 22,
+   "weight": 3.38,
+   "thickness": 1.3,
+   "edge": "Plain",
+   "issuer": "Socialist Republic",
+   "catalogue": "KM# 94, Schön# 116",
+   "numista_url": "https://en.numista.com/1874",
+   "history": [
+    "This is a 25 Bani coin from Romania, issued in 1966. It's made of nickel-clad steel, 22 mm in diameter, and weighs 3.38 grams. The obverse features the arms of the Socialist Republic of Romania and the date below, with the inscription 'REPUBLICA SOCIALISTA ROMANIA'. The reverse shows the denomination above a tractor driving left and wheat stalks to the right, with the inscription '25 BANI'. The edge is plain.",
+    "This coin represents the period of the Socialist Republic of Romania, when such coins were minted to reflect the country's economic and political landscape."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/1874"
+    },
+    {
+     "title": "Wikipedia: Coins of the Romanian leu",
+     "url": "https://en.wikipedia.org/wiki/Coins_of_the_Romanian_leu"
+    },
+    {
+     "title": "Wikipedia: Fifty bani",
+     "url": "https://en.wikipedia.org/wiki/Fifty_bani"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-1418fa/front-full-6cab52c986.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-1418fa/front-small-2773957d97.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-1418fa/front-normal-1e56a6821c.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-1418fa/back-full-23970f5333.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-1418fa/back-small-baf3ff12d7.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-1418fa/back-normal-d3bd91a343.webp"
+    }
+   },
+   "render": {
+    "relief": -0.15,
+    "metal": "cupronickel",
+    "edge": "plain",
+    "thick": 0.1182,
+    "align": "coin",
+    "curl": 0.12,
+    "edgeColor": "#575756",
+    "exposure": 1.0,
+    "reliefDetail": "soft",
+    "thickMm": 1.3
+   }
+  },
+  {
    "id": "261206-9dee43",
    "kind": "coin",
    "name": "20 Lire",
