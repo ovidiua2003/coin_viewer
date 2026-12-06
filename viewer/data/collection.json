@@ -52,6 +52,59 @@
    }
   },
   {
+   "id": "261206-f8b498",
+   "kind": "coin",
+   "name": "50 Lire",
+   "country": "Italy",
+   "year": 1954,
+   "denom": "50 Lire",
+   "comp": "Acmonital (81.75% Iron, 18.25% Chromium)",
+   "diam": 24.8,
+   "weight": 6.25,
+   "thickness": 1.95,
+   "edge": "Reeded",
+   "issuer": "Republic",
+   "catalogue": "KM# 95.1, Schön# 95",
+   "numista_url": "https://en.numista.com/724",
+   "history": [
+    "This is a 1954 Italian 50 Lire coin made of Acmonital (81.75% Iron, 18.25% Chromium). It has a reeded edge and shows a woman's head with an oak wreath in her hair on the obverse, and the reverse depicts Vulcan beating iron on an anvil. The coin's diameter is 24.8 mm and weighs 6.25 g."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/724"
+    },
+    {
+     "title": "Wikipedia: Coins of the Italian lira",
+     "url": "https://en.wikipedia.org/wiki/Coins_of_the_Italian_lira"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-f8b498/front-full-5a2f5cf000.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-f8b498/front-small-59a6239c25.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-f8b498/front-normal-6b6a426fc0.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-f8b498/back-full-925eb7d561.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-f8b498/back-small-344035b03e.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-f8b498/back-normal-3474629cc4.webp"
+    }
+   },
+   "render": {
+    "relief": 0.15,
+    "metal": "silver",
+    "edge": "reeded",
+    "thick": 0.1573,
+    "align": "coin",
+    "curl": 0.12,
+    "edgeColor": "#4f4e4e",
+    "exposure": 1.4,
+    "reliefDetail": "soft",
+    "thickMm": 1.95
+   }
+  },
+  {
    "id": "261206-81117f",
    "kind": "coin",
    "name": "1 Leu",
