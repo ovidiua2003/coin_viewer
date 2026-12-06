@@ -218,6 +218,60 @@
    }
   },
   {
+   "id": "261206-c9296d",
+   "kind": "coin",
+   "name": "5000 Lei",
+   "country": "Romania",
+   "year": 2001,
+   "denom": "5000 Lei",
+   "comp": "Aluminium (Aluminium 25%, Magnesium 75%)",
+   "diam": 24,
+   "weight": 2.52,
+   "thickness": 2.4,
+   "edge": "Plain",
+   "issuer": "Republic",
+   "catalogue": "KM# 158, Schön# 172",
+   "numista_url": "https://en.numista.com/2751",
+   "history": [
+    "This is a 5000 Lei coin from Romania, issued in 2001. It is made of aluminium (25%) and magnesium (75%), with a diameter of 24 mm and a weight of 2.52 g. The coin has a plain edge and features a sprig dividing the date and shield on the obverse. The reverse shows the value '5000' and the country name 'ROMANIA'.",
+    "This coin is part of Romania's currency system, which has undergone several changes since the 19th century. The 5000 Lei denomination was introduced in 2001 as part of the country's modern currency series."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/2751"
+    },
+    {
+     "title": "Wikipedia: Banknotes of the Romanian leu",
+     "url": "https://en.wikipedia.org/wiki/Banknotes_of_the_Romanian_leu"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c9296d/front-full-d2d891d315.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c9296d/front-small-e452c9ef78.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c9296d/front-normal-8808113630.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c9296d/back-full-1bac78c79d.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c9296d/back-small-265da594e0.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c9296d/back-normal-0a0a5dfa64.webp"
+    }
+   },
+   "render": {
+    "relief": 0.2,
+    "metal": "aluminium",
+    "edge": "plain",
+    "thick": 0.2,
+    "align": "coin",
+    "curl": 0.12,
+    "edgeColor": "#5f697e",
+    "exposure": 1.0,
+    "reliefDetail": "medium",
+    "thickMm": 2.4
+   }
+  },
+  {
    "id": "261202-75933e",
    "kind": "note",
    "name": "50 Lei",
