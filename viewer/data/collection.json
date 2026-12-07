@@ -549,6 +549,59 @@
    }
   },
   {
+   "id": "261206-6bca55",
+   "kind": "coin",
+   "name": "10 000 Lira",
+   "country": "Turkey",
+   "year": 1993,
+   "denom": "10 000 Lira",
+   "comp": "Nickel brass (69.5% Copper, 18% Zinc, 12% Nickel, 0.5% Manganese)",
+   "diam": 23.5,
+   "weight": 9.75,
+   "thickness": 2.92,
+   "edge": "Reeded with inscription, \"TURKIYE CUMHURIYETI\" or \"T.C.\"",
+   "issuer": "Republic",
+   "catalogue": "KM# 1027, Schön# 559",
+   "numista_url": "https://en.numista.com/1326",
+   "history": [
+    "This is a 10,000 Lira coin from Turkey, issued in 1993. It's made of nickel brass and has a diameter of 23.5 mm and a weight of 9.75 g. The coin features a portrait of Mustafa Kemal Atatürk on the obverse and a Carnation flower, crescent moon, and star on the reverse. The edge is reeded with the inscription 'TURKIYE CUMHURIYETI' or 'T.C.'"
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/1326"
+    },
+    {
+     "title": "Wikipedia: Banknotes of Turkey",
+     "url": "https://en.wikipedia.org/wiki/Banknotes_of_Turkey"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-6bca55/front-full-eb21df5f94.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-6bca55/front-small-2e6e1793fe.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-6bca55/front-normal-734ebf8bce.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-6bca55/back-full-a8dbe28a81.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-6bca55/back-small-20e1cd3a40.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-6bca55/back-normal-0b7d6e734f.webp"
+    }
+   },
+   "render": {
+    "relief": -0.15,
+    "metal": "cupronickel",
+    "edge": "lettered",
+    "thick": 0.2485,
+    "align": "coin",
+    "curl": 0.12,
+    "edgeColor": "#575757",
+    "exposure": 1.0,
+    "reliefDetail": "soft",
+    "thickMm": 2.92
+   }
+  },
+  {
    "id": "261203-50adc2",
    "kind": "coin",
    "name": "500 Lei",
