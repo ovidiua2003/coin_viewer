@@ -441,6 +441,57 @@
    }
   },
   {
+   "id": "261206-c390f4",
+   "kind": "coin",
+   "name": "10 Francs",
+   "country": "France",
+   "year": 1988,
+   "denom": "10 Francs",
+   "comp": "Bimetallic: gold (.750) centre in gold (.920) ring (centre Au .750, Pd .150, Ag .100; ring Au .920, Ag .040, Cu 0.040)",
+   "diam": 23,
+   "weight": 12,
+   "issuer": "Fifth Republic",
+   "catalogue": "KM# 964.1a, PCGS# 146716",
+   "numista_url": "https://en.numista.com/169347",
+   "history": [
+    "This is a 1988 French 10 Francs coin, bimetallic with a gold (.750) center and a gold (.920) ring. The obverse features the winged Genius of Liberty holding a torch, with 'R' and 'F' on either side. The reverse displays 'FREEDOM EQUALITY FRATERNITY' and the value '10F'.",
+    "This coin commemorates the July Column erected on the Place de la Bastille in Paris to commemorate the Three Glorious Years of July 1830. The reverse also includes the inscription 'LIBERTÉ EGALITÉ FRATERNITÉ'."
+   ],
+   "sources": [
+    {
+     "title": "Numista catalogue",
+     "url": "https://en.numista.com/169347"
+    },
+    {
+     "title": "Wikipedia: CFA franc",
+     "url": "https://en.wikipedia.org/wiki/CFA_franc"
+    }
+   ],
+   "images": {
+    "front": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c390f4/front-full-efec84ba17.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c390f4/front-small-49605c35cc.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c390f4/front-normal-10dc74d515.webp"
+    },
+    "back": {
+     "full": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c390f4/back-full-0140e62f93.webp",
+     "small": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c390f4/back-small-9827e6579f.webp",
+     "normal": "https://storage.googleapis.com/aon_pxlwrld_bucket/coins/261206-c390f4/back-normal-b724736609.webp"
+    }
+   },
+   "render": {
+    "relief": -0.1,
+    "metal": "bimetal",
+    "edge": "reeded",
+    "thick": 0.14,
+    "align": "medal",
+    "curl": 0.12,
+    "edgeColor": "#5d564b",
+    "exposure": 1.0,
+    "reliefDetail": "medium"
+   }
+  },
+  {
    "id": "261203-02c7ba",
    "kind": "coin",
    "name": "100 Lei",
